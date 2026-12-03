@@ -23,7 +23,7 @@ section{padding:48px 0}.section-head{text-align:center;margin-bottom:25px}.secti
 .news-item,.suggestion{padding:15px;border:1px solid var(--line);border-radius:14px;background:#0a1b13;margin:12px 0}.news-item small{color:var(--green)}.news-item h3{margin:3px 0}.news-item p{margin:0;color:var(--muted)}
 input,textarea,select{width:100%;background:#06140d;border:1px solid var(--line);border-radius:10px;color:white;padding:11px;font:inherit;margin:6px 0 12px}textarea{min-height:95px;resize:vertical}label{color:var(--muted);font-size:.9rem}
 .faq details{background:#0c2017;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0}.faq summary{cursor:pointer;font-weight:bold}.faq p{color:var(--muted);margin-bottom:0}
-footer{border-top:1px solid var(--line);padding:25px 0;text-align:center;color:var(--muted)}.admin-fab{position:fixed;bottom:18px;left:18px;z-index:20;border-radius:50%;width:50px;height:50px;font-size:1.2rem;box-shadow:0 8px 30px #0008}
+footer{border-top:1px solid var(--line);padding:25px 0;text-align:center;color:var(--muted)}
 .hidden{display:none!important}.notice{color:var(--muted);font-size:.85rem}.status-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#f0b84b;margin-left:7px}.online{background:#25e58d}.offline{background:#ff6464}
 @media(max-width:760px){nav{display:none;position:absolute;top:72px;right:4%;left:4%;padding:16px;background:#0b1c14;border:1px solid var(--line);border-radius:14px;flex-direction:column}.nav.open nav{display:flex}.menu{display:block}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.roles{grid-template-columns:1fr}.hero{padding-top:55px}.serverbox{align-items:stretch}.address{width:100%}}
 </style>
@@ -44,7 +44,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;text-align:center;color:v
 <section id="ranks"><div class="wrap"><div class="section-head"><h2>رنک‌های SAMYAR SMP</h2><p>جایگاه‌ها و امتیازهای سرور</p></div><div class="grid"><article class="card"><span class="tag">PLAYER</span><h3>بازیکن</h3><p>ورود به دنیای سرور و تجربه ماجراجویی در کنار دوستان.</p></article><article class="card"><span class="tag">VIP</span><h3>VIP</h3><p>جایگاه ویژه بازیکنان. جزئیات امکانات و شرایط دریافت توسط مدیریت اعلام می‌شود.</p></article><article class="card"><span class="tag">STAFF</span><h3>تیم مدیریت</h3><p>رسیدگی به نظم سرور و کمک به بازیکنان.</p></article></div></div></section>
 <section id="team"><div class="wrap"><div class="section-head"><h2>جایگاه‌های رسمی تیم و بازیکن</h2><p>چیدمان رسمی اعضای SAMYAR SMP</p></div><div class="roles">
 <div class="role"><div class="symbol">💎</div><h3>VIP</h3><p>بازیکنان ویژه</p></div>
-<div class="role owner"><div class="symbol">👑</div><h3>OWNER</h3><p>SAMYARZAKERI007</p></div>
+<div class="role role owner"><div class="symbol">👑</div><h3>OWNER</h3><p>SAMYARZAKERI007</p></div>
 <div class="role"><div class="symbol">🛡️</div><h3>ADMIN</h3><p>CYBER</p></div>
 </div></div></section>
 <section id="news"><div class="wrap"><div class="section-head"><h2>اخبار و اطلاعیه‌ها</h2><p>آخرین خبرهای سرور</p></div><div id="newsList"><div class="card"><p>هنوز اطلاعیه‌ای منتشر نشده است.</p></div></div></div></section>
@@ -64,13 +64,6 @@ footer{border-top:1px solid var(--line);padding:25px 0;text-align:center;color:v
 <div id="vipOrderResult" class="notice" style="margin-top:12px"></div>
 </div></div>
 
-<button class="btn admin-fab" title="پنل مدیریت (Ctrl+Shift+A)" onclick="openAdmin()">⚙</button>
-<div id="adminModal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:30;overflow:auto;padding:22px">
-<div class="card" style="max-width:650px;margin:30px auto">
-<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">پنل مدیریت SAMYAR SMP</h2><button class="btn secondary small" onclick="closeAdmin()">بستن ✕</button></div>
-<div id="adminLogin"><p class="notice">برای ورود، رمز آزمایشی پنل را وارد کن.</p><label>رمز مدیریت</label><input id="adminPass" type="password" placeholder="رمز پنل"><button class="btn" onclick="loginAdmin()">ورود</button><p class="notice">رمز پیش‌فرض: CHANGE-ME — حتماً قبل از انتشار تغییرش بده. این پنل محلی و نمایشی است و امنیت واقعی برای سایت عمومی ندارد.</p></div>
-<div id="adminTools" class="hidden"><h3>انتشار اطلاعیه</h3><label>عنوان خبر</label><input id="newsTitle" maxlength="80" placeholder="عنوان اطلاعیه"><label>متن خبر</label><textarea id="newsBody" maxlength="1000" placeholder="متن اطلاعیه..."></textarea><button class="btn" onclick="publishNews()">انتشار خبر</button><hr style="border-color:var(--line);margin:22px 0"><h3>مدیریت پیشنهادها</h3><div id="adminSuggestions"></div><hr style="border-color:var(--line);margin:22px 0"><h3>درخواست‌های VIP (آزمایشی)</h3><div id="adminVipOrders"></div><button class="btn secondary small" onclick="logoutAdmin()">خروج از پنل</button></div>
-</div></div>
 <script>
 const ADDRESS='samyarzakeri007-srv-samyarsmp.play.mihancraft.com:25566';
 const $=id=>document.getElementById(id);
@@ -83,7 +76,7 @@ function submitVipOrder(){
  const orders=getData('samyar_vip_requests');
  orders.push({player,date:new Date().toLocaleString('fa-IR'),status:'در انتظار بررسی مدیریت'});
  setData('samyar_vip_requests',orders);
- $('vipOrderResult').textContent='درخواست VIP ثبت شد و برای بررسی به پنل مدیریت اضافه شد.';
+ $('vipOrderResult').textContent='درخواست VIP در همین مرورگر ثبت شد؛ برای بررسی سراسری هنوز سامانه مدیریت درخواست‌ها متصل نشده است.';
  $('vipPlayerName').value='';
 }
 
@@ -92,20 +85,10 @@ function fallbackCopy(){const t=document.createElement('textarea');t.value=ADDRE
 function getData(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}
 function setData(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function renderNews(){const items=getData('samyar_news');$('newsList').innerHTML=items.length?items.slice().reverse().map(n=>`<article class="news-item"><small>${escapeHtml(n.date)}</small><h3>${escapeHtml(n.title)}</h3><p>${escapeHtml(n.body)}</p></article>`).join(''):'<div class="card"><p>هنوز اطلاعیه‌ای منتشر نشده است.</p></div>'}
-function renderSuggestions(){const items=getData('samyar_suggestions');$('suggestionsList').innerHTML=items.length?items.slice().reverse().map(s=>`<div class="suggestion"><b>${escapeHtml(s.name)}</b><p>${escapeHtml(s.text)}</p><small class="notice">${escapeHtml(s.date)}</small></div>`).join(''):'<p class="notice">هنوز پیشنهادی ثبت نشده است.</p>';if(!$('adminTools').classList.contains('hidden'))renderAdminSuggestions()}
+function renderSuggestions(){const items=getData('samyar_suggestions');$('suggestionsList').innerHTML=items.length?items.slice().reverse().map(s=>`<div class="suggestion"><b>${escapeHtml(s.name)}</b><p>${escapeHtml(s.text)}</p><small class="notice">${escapeHtml(s.date)}</small></div>`).join(''):'<p class="notice">هنوز پیشنهادی ثبت نشده است.</p>'}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('suggestForm').addEventListener('submit',e=>{e.preventDefault();const items=getData('samyar_suggestions');items.push({name:$('suggestName').value.trim(),text:$('suggestText').value.trim(),date:new Date().toLocaleString('fa-IR')});setData('samyar_suggestions',items);$('suggestForm').reset();renderSuggestions();alert('پیشنهادت ثبت شد!')});
-function openAdmin(){$('adminModal').classList.remove('hidden')}
-function closeAdmin(){$('adminModal').classList.add('hidden')}
-function loginAdmin(){if($('adminPass').value==='CHANGE-ME'){$('adminLogin').classList.add('hidden');$('adminTools').classList.remove('hidden');renderAdminSuggestions();renderAdminVipOrders()}else alert('رمز اشتباه است.')}
-function logoutAdmin(){$('adminTools').classList.add('hidden');$('adminLogin').classList.remove('hidden');$('adminPass').value=''}
-function publishNews(){const title=$('newsTitle').value.trim(),body=$('newsBody').value.trim();if(!title||!body){alert('عنوان و متن خبر را وارد کن.');return}const items=getData('samyar_news');items.push({title,body,date:new Date().toLocaleDateString('fa-IR')});setData('samyar_news',items);$('newsTitle').value='';$('newsBody').value='';renderNews();alert('خبر منتشر شد.')}
-function renderAdminSuggestions(){const items=getData('samyar_suggestions');$('adminSuggestions').innerHTML=items.length?items.map((s,i)=>`<div class="suggestion"><b>${escapeHtml(s.name)}</b><p>${escapeHtml(s.text)}</p><button class="btn small secondary" onclick="deleteSuggestion(${i})">حذف</button></div>`).join(''):'<p class="notice">پیشنهادی وجود ندارد.</p>';renderAdminVipOrders()}
-function renderAdminVipOrders(){const items=getData('samyar_vip_requests');$('adminVipOrders').innerHTML=items.length?items.map((o,i)=>`<div class="suggestion"><b>${escapeHtml(o.player)}</b><p>${escapeHtml(o.status)}</p><small class="notice">${escapeHtml(o.date)}</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn small" onclick="setVipRequestStatus(${i},'تأیید شد — رنک را دستی در سرور بده')">تأیید درخواست</button><button class="btn small secondary" onclick="setVipRequestStatus(${i},'رد شد')">رد درخواست</button><button class="btn small secondary" onclick="deleteVipRequest(${i})">حذف</button></div></div>`).join(''):'<p class="notice">درخواستی ثبت نشده است.</p>'}
-function setVipRequestStatus(i,status){const items=getData('samyar_vip_requests');if(!items[i])return;items[i].status=status;setData('samyar_vip_requests',items);renderAdminVipOrders()}
-function deleteVipRequest(i){const items=getData('samyar_vip_requests');items.splice(i,1);setData('samyar_vip_requests',items);renderAdminVipOrders()}
-function deleteSuggestion(i){const items=getData('samyar_suggestions');items.splice(i,1);setData('samyar_suggestions',items);renderSuggestions();renderAdminSuggestions()}
-document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='a'){e.preventDefault();openAdmin()}if(e.key==='Escape')closeAdmin()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVipOrder()});
 // بررسی وضعیت زنده سرور از API عمومی Minecraft Server Status
 async function checkStatus(){
   const endpoints=[
